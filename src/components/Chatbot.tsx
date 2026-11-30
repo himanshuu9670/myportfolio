@@ -31,7 +31,7 @@ const INITIAL_MESSAGES: Message[] = [
   {
     id: "welcome",
     sender: "bot",
-    text: "Hello! I am Himanshu's portfolio assistant. Feel free to ask about his software projects, backend engineering experience, technical skills, or how to get in touch.",
+    text: "Hello! I am Himanshu's portfolio assistant. Feel free to ask about his AI/ML and process mining projects, data analytics experience, technical skills, or how to get in touch.",
     timestamp: "Now",
     links: [
       { label: "ProcessPulse (Live)", url: "https://processpulse-tvy2.onrender.com/" },
@@ -44,9 +44,9 @@ const INITIAL_MESSAGES: Message[] = [
 
 const SUGGESTIONS = [
   "Tell me about ProcessPulse",
+  "What are his AI/ML & Data skills?",
   "What are Himanshu's key projects?",
-  "Tell me about his backend experience",
-  "What technologies does he work with?",
+  "Tell me about his data & backend experience",
   "What is his degree and education?",
   "How can I contact Himanshu?",
 ];
@@ -142,6 +142,12 @@ function generatePreciseResponse(query: string): { text: string; links?: { label
   // 3. Skills & Technologies
   if (
     q.includes("skill") ||
+    q.includes("ai") ||
+    q.includes("ml") ||
+    q.includes("machine learning") ||
+    q.includes("data") ||
+    q.includes("analytic") ||
+    q.includes("mining") ||
     q.includes("backend") ||
     q.includes("tech") ||
     q.includes("stack") ||
@@ -154,7 +160,7 @@ function generatePreciseResponse(query: string): { text: string; links?: { label
     q.includes("architecture")
   ) {
     return {
-      text: `Himanshu's technical skills include:\n\n• **Languages:** Java, Python, SQL, C++, JavaScript\n• **Backend Development:** Spring Boot, Spring Data JPA, FastAPI, Flask, REST API Architecture\n• **Testing & Quality Tools:** Swagger / OpenAPI, Application Logging (SLF4J / Logback), Postman, JUnit 5, Mockito\n• **Databases:** MySQL, MongoDB, SQLite\n• **AI & Machine Learning:** Pandas, NumPy, Scikit-learn, XGBoost, LangChain, RAG integrations\n• **Developer Tools:** Git, GitHub, Maven, Docker, VS Code, IntelliJ IDEA`,
+      text: `Himanshu's technical expertise spans AI/ML, Data Analytics, and Backend Systems:\n\n• **AI & Machine Learning:** Scikit-learn, XGBoost, LangChain, RAG Pipelines, Feature Engineering, Cross-Validation\n• **Data Analytics & Mining:** PM4Py, Pandas, NumPy, Plotly, Matplotlib, Statistical Modeling, Bottleneck Detection\n• **Programming Languages:** Python (ML & APIs), SQL (Relational Modeling), Java (Core JVM), C++, JavaScript\n• **Data Systems & Databases:** MySQL, SQLite, MongoDB\n• **Backend & Systems:** FastAPI, Flask, Spring Boot, Spring Data JPA, RESTful API Architecture\n• **Testing, MLOps & Tools:** Swagger / OpenAPI, Application Logging, Postman, Git/GitHub, Docker, JUnit 5, Mockito`,
       links: [
         { label: "View GitHub Profile ↗", url: "https://github.com/himanshuu9670/" },
       ],
@@ -172,7 +178,7 @@ function generatePreciseResponse(query: string): { text: string; links?: { label
     q.includes("btech")
   ) {
     return {
-      text: `**Academic Background & Degree:**\n\n• **Degree:** Bachelor of Technology (B.Tech) in Computer Science (Artificial Intelligence)\n• **Institution:** Pranveer Singh Institute of Technology (PSIT), Kanpur\n• **Duration:** 2022 – 2026\n• **Location:** Hyderabad, India\n• **Core Coursework:** Data Structures & Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks.`,
+      text: `**Academic Background & Degree:**\n\n• **Degree:** Bachelor of Technology (B.Tech) in Computer Science (Artificial Intelligence)\n• **Institution:** Pranveer Singh Institute of Technology (PSIT), Kanpur\n• **Duration:** 2022 – 2026\n• **Location:** Hyderabad, India\n• **Core Coursework:** Machine Learning Foundations, Data Structures & Algorithms, Database Systems, Probability & Statistics, Operating Systems.`,
       links: [
         { label: "View Resume ↗", url: "/resume.pdf" },
         { label: "LinkedIn Profile ↗", url: "https://www.linkedin.com/in/himanshu-vishwakarma07/" },
@@ -191,7 +197,7 @@ function generatePreciseResponse(query: string): { text: string; links?: { label
     q.includes("available")
   ) {
     return {
-      text: `Himanshu Vishwakarma is open to software engineering opportunities and backend development roles:\n\n• **Email:** himanshuu9670@gmail.com\n• **LinkedIn:** linkedin.com/in/himanshu-vishwakarma07\n• **GitHub:** github.com/himanshuu9670\n• **Location:** Hyderabad, India (Open to Relocation, Hybrid & Remote roles)`,
+      text: `Himanshu Vishwakarma is open to AI/ML Engineer, Data Analyst, and Software Engineering roles:\n\n• **Email:** himanshuu9670@gmail.com\n• **LinkedIn:** linkedin.com/in/himanshu-vishwakarma07\n• **GitHub:** github.com/himanshuu9670\n• **Location:** Hyderabad, India (Open to Relocation, Hybrid & Remote roles)`,
       links: [
         { label: "Send Email ↗", url: "mailto:himanshuu9670@gmail.com" },
         { label: "LinkedIn Profile ↗", url: "https://www.linkedin.com/in/himanshu-vishwakarma07/" },
@@ -209,7 +215,7 @@ function generatePreciseResponse(query: string): { text: string; links?: { label
     q.includes("background")
   ) {
     return {
-      text: `**Himanshu Vishwakarma** is a Software Engineer based in Hyderabad, India, with a B.Tech in Computer Science (Artificial Intelligence) from PSIT Kanpur.\n\nHe specializes in backend development, REST APIs, database architecture, and AI-powered applications. His background includes building enterprise services with Java and Spring Boot, async APIs with Python and FastAPI, database design in MySQL, and API validation with Swagger and structured logging.\n\nHe is interested in building practical, reliable systems that solve real engineering challenges.`,
+      text: `**Himanshu Vishwakarma** is an AI/ML Engineer and Data Analyst based in Hyderabad, India, holding a B.Tech in Computer Science (Artificial Intelligence) from PSIT Kanpur.\n\nHe specializes in predictive machine learning models, statistical process mining (PM4Py, DFG process maps), exploratory data analysis, and scalable backend data systems. His work includes building enterprise process intelligence platforms (ProcessPulse), healthcare coordination systems (FastAPI), retail forecasting engines, and enterprise services with Java and Spring Boot.\n\nHe combines data-driven modeling with production engineering rigor.`,
       links: [
         { label: "LinkedIn ↗", url: "https://www.linkedin.com/in/himanshu-vishwakarma07/" },
         { label: "GitHub ↗", url: "https://github.com/himanshuu9670/" },
@@ -217,11 +223,11 @@ function generatePreciseResponse(query: string): { text: string; links?: { label
     };
   }
 
-  // 6. Default fallback
+  // 7. Default fallback
   return {
-    text: `I can provide information on:\n\n• **Projects:** Task Manager API, Supermarket Sales Dashboard, HB MindCare, Healthboat AI.\n• **Technologies:** Java, Spring Boot, Python, FastAPI, MySQL, React, RAG.\n• **Experience:** Software Engineer Trainee at an enterprise ERP team.\n• **Contact:** Available for software engineering roles.\n\nWhat would you like to know?`,
+    text: `I can provide information on:\n\n• **Featured Projects:** ProcessPulse (Process Intelligence), HB MindCare, Task Manager API, Supermarket Sales.\n• **Core Skills:** AI/ML, Data Analytics, PM4Py, Python, SQL, FastAPI, Spring Boot, MySQL.\n• **Experience:** Software Engineer Trainee with data integrity & enterprise ERP focus.\n• **Contact:** Available for AI/ML and Data Analyst opportunities.\n\nWhat would you like to know?`,
     links: [
-      { label: "Task Manager API on GitHub ↗", url: "https://github.com/himanshuu9670/task-manager-api" },
+      { label: "ProcessPulse Live ↗", url: "https://processpulse-tvy2.onrender.com/" },
       { label: "Contact Himanshu ↗", url: "mailto:himanshuu9670@gmail.com" },
     ],
   };

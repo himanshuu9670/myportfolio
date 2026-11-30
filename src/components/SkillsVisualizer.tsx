@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { soundManager } from "@/utils/audio";
-import { Terminal, Database, Code2, Server, Wrench, Sparkles, CheckCircle2 } from "lucide-react";
+import { Database, Code2, Server, Sparkles, BarChart3, CheckCircle2 } from "lucide-react";
 
 const SkillsOrbit = dynamic(() => import("@/components/3d/SkillsOrbit"), {
   ssr: false,
@@ -12,87 +12,85 @@ const SkillsOrbit = dynamic(() => import("@/components/3d/SkillsOrbit"), {
 interface SkillCategory {
   id: string;
   title: string;
-  icon: typeof Terminal;
+  icon: typeof Sparkles;
   skills: { name: string; tag: string }[];
 }
 
 const categories: SkillCategory[] = [
   {
+    id: "ai",
+    title: "AI & Machine Learning",
+    icon: Sparkles,
+    skills: [
+      { name: "Scikit-learn", tag: "Classification, Regression & Model Pipelines" },
+      { name: "XGBoost", tag: "Gradient Boosted Trees & Tabular Prediction" },
+      { name: "LangChain", tag: "LLM Workflows, Prompt Engineering & Chains" },
+      { name: "RAG Architectures", tag: "Vector Retrieval & Knowledge Integration" },
+      { name: "Feature Engineering", tag: "Preprocessing, Scaling, Encoding & Cross-Validation" },
+    ],
+  },
+  {
+    id: "analytics",
+    title: "Data Analytics & Mining",
+    icon: BarChart3,
+    skills: [
+      { name: "PM4Py", tag: "Process Mining, DFG Maps & Conformance Checking" },
+      { name: "Pandas & NumPy", tag: "Vectorized Transformations & Statistical Aggregations" },
+      { name: "Plotly & Matplotlib", tag: "Interactive Dashboards & Analytical Visualizations" },
+      { name: "Exploratory Data Analysis", tag: "Hypothesis Testing, Distribution & Outlier Detection" },
+      { name: "Bottleneck Modeling", tag: "Cycle Time Benchmarking & Capacity Recovery" },
+    ],
+  },
+  {
     id: "languages",
     title: "Programming Languages",
     icon: Code2,
     skills: [
-      { name: "Java", tag: "Core JVM & Enterprise Development" },
-      { name: "Python", tag: "APIs, Scripting & Machine Learning" },
-      { name: "C++", tag: "Data Structures & Problem Solving" },
-      { name: "SQL", tag: "Relational Queries, DDL & DML" },
-      { name: "JavaScript", tag: "Web & Application Development" },
-    ],
-  },
-  {
-    id: "backend",
-    title: "Backend Development",
-    icon: Server,
-    skills: [
-      { name: "Spring Boot", tag: "Enterprise REST APIs & Microservices" },
-      { name: "Spring Data JPA", tag: "Object-Relational Mapping & Persistence" },
-      { name: "FastAPI", tag: "High-Performance Asynchronous APIs" },
-      { name: "Flask", tag: "Lightweight Python Web Services" },
-      { name: "REST API Development", tag: "API Architecture & Integration" },
-    ],
-  },
-  {
-    id: "testing",
-    title: "Testing & Quality Tools",
-    icon: CheckCircle2,
-    skills: [
-      { name: "Swagger / OpenAPI", tag: "Interactive API Testing & Documentation" },
-      { name: "Application Logging", tag: "Structured Logging (SLF4J / Logback) & Debugging" },
-      { name: "Postman", tag: "REST API Endpoint Validation & Response Verification" },
-      { name: "JUnit 5", tag: "Java Unit Testing & Test Automation" },
-      { name: "Mockito", tag: "Mocking Framework & Service Layer Isolation" },
+      { name: "Python", tag: "Data Analysis, ML Modeling & Fast Service Layer" },
+      { name: "SQL", tag: "Complex Queries, Joins, Aggregations & Schema Design" },
+      { name: "Java", tag: "Core JVM, Enterprise Architectures & Data Structures" },
+      { name: "C++", tag: "Algorithms, Memory Concepts & Problem Solving" },
+      { name: "JavaScript", tag: "Dynamic Interfaces & Web Client Integration" },
     ],
   },
   {
     id: "database",
-    title: "Databases",
+    title: "Data Systems & Databases",
     icon: Database,
     skills: [
-      { name: "MySQL", tag: "Relational Schema Design & Indexing" },
-      { name: "MongoDB", tag: "Document Datastores & NoSQL" },
-      { name: "SQLite", tag: "Embedded Relational Database" },
+      { name: "MySQL", tag: "Relational Schemas, Indexing & Query Optimization" },
+      { name: "SQLite", tag: "Lightweight Embedded Database & Testing Engine" },
+      { name: "MongoDB", tag: "Document Datastores & Unstructured Data" },
     ],
   },
   {
-    id: "ai",
-    title: "AI, ML & Process Intelligence",
-    icon: Sparkles,
+    id: "backend",
+    title: "Backend & Systems",
+    icon: Server,
     skills: [
-      { name: "PM4Py & Process Mining", tag: "Process Discovery, Conformance Checking & DFG" },
-      { name: "Pandas & NumPy", tag: "Data Ingestion, Transformation & Matrix Operations" },
-      { name: "Plotly & Streamlit", tag: "Interactive Dashboards & Observability" },
-      { name: "Scikit-learn", tag: "Machine Learning Algorithms & Pipelines" },
-      { name: "XGBoost", tag: "Gradient Boosting Models" },
-      { name: "LangChain & RAG", tag: "Vector Retrieval & Knowledge Augmentation" },
+      { name: "FastAPI & Flask", tag: "High-Performance Python APIs & Model Serving" },
+      { name: "Spring Boot", tag: "Production REST Microservices & Enterprise Logic" },
+      { name: "Spring Data JPA", tag: "Object-Relational Mapping & Database Persistence" },
+      { name: "REST API Architecture", tag: "Contract Design, Serialization & Clean Endpoints" },
     ],
   },
   {
     id: "tools",
-    title: "Developer Tools",
-    icon: Wrench,
+    title: "Testing, MLOps & Tools",
+    icon: CheckCircle2,
     skills: [
-      { name: "Git", tag: "Version Control & Branching" },
-      { name: "GitHub", tag: "Repository Hosting & Collaboration" },
-      { name: "Maven", tag: "Build Automation & Dependencies" },
-      { name: "Docker", tag: "Application Containerization" },
-      { name: "VS Code", tag: "Primary Code Editor" },
-      { name: "IntelliJ IDEA", tag: "Java & Spring Boot IDE" },
+      { name: "Swagger / OpenAPI", tag: "Interactive API Testing & Contract Documentation" },
+      { name: "Application Logging", tag: "Structured Logging, Diagnostic Traces & Monitoring" },
+      { name: "Postman", tag: "API Endpoint Validation & Automated Test Suites" },
+      { name: "Git & GitHub", tag: "Version Control, Branching & Collaborative Workflows" },
+      { name: "Docker", tag: "Application Containerization & Consistent Deployments" },
+      { name: "JUnit 5 & Mockito", tag: "Automated Unit Testing & Mock Service Isolation" },
     ],
   },
 ];
 
 export default function SkillsVisualizer() {
-  const [selectedId, setSelectedId] = useState("languages");
+  const [selectedId, setSelectedId] = useState("ai");
 
   const activeCategory =
     categories.find((c) => c.id === selectedId) || categories[0];
@@ -120,8 +118,8 @@ export default function SkillsVisualizer() {
             Technical <span className="italic font-normal">Skills.</span>
           </h2>
           <p className="mt-3 sm:mt-4 font-sans text-base sm:text-lg text-[#555555] max-w-2xl font-light">
-            Technologies and tools I use to build backend applications, manage databases,
-            develop APIs, and integrate intelligent systems.
+            Core competencies across machine learning, process analytics, statistical modeling,
+            and production backend systems engineered for scalable data processing.
           </p>
         </div>
 

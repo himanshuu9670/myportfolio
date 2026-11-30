@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { soundManager } from "@/utils/audio";
-import { ArrowUpRight, Code, Database, Cpu, Layers } from "lucide-react";
+import { ArrowUpRight, Code, Database, Cpu, Layers, LineChart } from "lucide-react";
 
 const ArchitecturalGyro = dynamic(
   () => import("@/components/3d/ArchitecturalGyro"),
@@ -12,28 +12,28 @@ const ArchitecturalGyro = dynamic(
 export default function About() {
   const pillars = [
     {
-      icon: Database,
-      title: "Backend Development",
+      icon: Cpu,
+      title: "Machine Learning & AI",
       detail:
-        "Developing structured REST APIs with Java, Spring Boot, and Python, implementing business logic, and handling centralized exception management.",
+        "Developing predictive ML pipelines with Scikit-learn and XGBoost, engineering retrieval-augmented generation (RAG) systems, and deploying intelligent models.",
     },
     {
-      icon: Cpu,
-      title: "AI & API Integrations",
+      icon: LineChart,
+      title: "Data Analytics & Mining",
       detail:
-        "Building retrieval-augmented generation (RAG) pipelines, integrating machine learning models, and serving async endpoints with FastAPI.",
+        "Extracting actionable business intelligence from complex transactional event logs using PM4Py, pandas, and Plotly, with statistical bottleneck and conformance modeling.",
+    },
+    {
+      icon: Database,
+      title: "Data Systems & SQL",
+      detail:
+        "Designing relational data schemas in MySQL and SQLite, maintaining database consistency with ORMs, and engineering efficient data pipelines.",
     },
     {
       icon: Layers,
-      title: "Database & System Design",
+      title: "Backend & API Engineering",
       detail:
-        "Designing relational schemas in MySQL and SQLite, maintaining database consistency with ORMs, and writing clean, maintainable code.",
-    },
-    {
-      icon: Code,
-      title: "Testing & Code Quality",
-      detail:
-        "Writing unit and integration tests with JUnit and Mockito, testing and documenting APIs with Swagger/OpenAPI and Postman, and utilizing structured logging for debugging and diagnostics.",
+        "Building production-ready REST services with FastAPI, Python, Java, and Spring Boot to reliably serve and operationalize ML and data models.",
     },
   ];
 
@@ -71,16 +71,16 @@ export default function About() {
 
             <div className="mt-8 sm:mt-12 space-y-5 sm:space-y-6 max-w-2xl font-sans text-base sm:text-lg lg:text-xl text-[#333333] font-light leading-relaxed">
               <p>
-                I am a Software Engineer based in Hyderabad, India, with a Bachelor of
+                I am an AI/ML Engineer and Data Analyst based in Hyderabad, India, with a Bachelor of
                 Technology in Computer Science (Artificial Intelligence) from PSIT Kanpur.
-                I specialize in backend development, REST APIs, database architecture, and
-                AI integrations.
+                I specialize in predictive machine learning models, process intelligence &amp; mining,
+                exploratory data analysis, and scalable data backend pipelines.
               </p>
               <p className="text-sm sm:text-base lg:text-lg text-[#555555]">
-                I have worked on enterprise process intelligence platforms, backend applications,
-                AI-powered systems, financial document processing tools, and ERP software. My work involves
-                developing APIs, managing databases, integrating services, testing
-                application functionality with Swagger and Postman, analyzing logs, and resolving software issues.
+                I build end-to-end data products — from raw transactional event log ingestion and statistical feature
+                engineering to interactive decision dashboards and predictive ML models. My foundation in backend
+                engineering (Python, FastAPI, Java, Spring Boot, SQL) allows me to deploy robust, production-grade AI solutions
+                with solid architectural discipline.
               </p>
             </div>
 
@@ -103,7 +103,7 @@ export default function About() {
                 <span className="block text-[#888888] tracking-widest uppercase mb-1">
                   FOCUS
                 </span>
-                <span className="text-[#111111] font-medium">Backend &amp; REST APIs</span>
+                <span className="text-[#111111] font-medium">AI/ML &amp; Data Analytics</span>
               </div>
               <div>
                 <span className="block text-[#888888] tracking-widest uppercase mb-1">

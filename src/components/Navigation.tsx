@@ -104,7 +104,7 @@ export default function Navigation() {
               HV.
             </span>
             <span className="hidden sm:inline-block font-mono text-[10px] tracking-[0.25em] text-[#AFAFAF] uppercase border-l border-white/20 pl-3">
-              SOFTWARE ENGINEER
+              AI/ML &amp; DATA ANALYST
             </span>
           </a>
 

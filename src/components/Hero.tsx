@@ -61,7 +61,7 @@ export default function Hero() {
         <div className="font-mono text-[10px] sm:text-[11px] tracking-widest text-[#AFAFAF] text-left sm:text-right flex flex-col gap-1">
           <div className="text-white flex items-center sm:justify-end gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-            <span className="break-words">AVAILABLE FOR SOFTWARE ENGINEERING &amp; BACKEND ROLES</span>
+            <span className="break-words">AVAILABLE FOR AI/ML &amp; DATA ANALYST ROLES</span>
           </div>
           <div>HYDERABAD, INDIA · 17.3850° N, 78.4867° E</div>
         </div>
@@ -70,20 +70,20 @@ export default function Hero() {
       {/* Hero Headline & Asymmetrical Typography */}
       <div className="relative z-10 my-auto py-8 sm:py-12 flex flex-col items-start max-w-5xl pointer-events-none">
         <div className="font-mono text-[10px] sm:text-xs tracking-[0.3em] sm:tracking-[0.35em] text-[#AFAFAF] uppercase mb-2 sm:mb-3">
-          BACKEND DEVELOPMENT · SOFTWARE ENGINEERING
+          ARTIFICIAL INTELLIGENCE · DATA ANALYTICS · MACHINE LEARNING
         </div>
 
         {/* Large Luxury Serif Display */}
         <h1 className="hero-clamp font-serif text-white font-light tracking-tight pointer-events-auto selection:bg-white selection:text-black">
-          Building Reliable <br />
-          <span className="italic font-normal chrome-text">Software Solutions.</span>
+          Building Intelligent <br />
+          <span className="italic font-normal chrome-text">Data-Driven Systems.</span>
         </h1>
 
         {/* Supporting statement */}
         <div className="mt-6 sm:mt-8 max-w-xl">
           <p className="font-sans text-base sm:text-lg md:text-xl text-[#E6E6E6] font-light leading-relaxed">
-            Software Engineer focused on backend development, REST APIs, database
-            systems, and AI-powered applications.
+            AI/ML Engineer and Data Analyst building predictive machine learning models,
+            process intelligence platforms, and high-performance data systems.
           </p>
 
           {/* Interactive CTAs */}
@@ -117,7 +117,7 @@ export default function Hero() {
       <div className="relative z-10 w-full flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 sm:gap-6 pt-5 sm:pt-6 border-t border-white/10">
         <div className="flex flex-col gap-1 font-mono text-[10px] sm:text-[11px] text-[#AFAFAF]">
           <span className="text-white">CORE TECHNOLOGIES</span>
-          <span className="tracking-normal sm:tracking-wider break-words">JAVA · SPRING BOOT · PYTHON · FASTAPI · REST APIS · MYSQL · DOCKER</span>
+          <span className="tracking-normal sm:tracking-wider break-words">PYTHON · MACHINE LEARNING · DATA ANALYTICS · PM4PY · PANDAS · SQL · FASTAPI · JAVA / SPRING BOOT</span>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
-# Himanshu Vishwakarma — Software Engineer
+# Himanshu Vishwakarma — AI/ML Engineer & Data Analyst
 
-Interactive 3D portfolio of **Himanshu Vishwakarma**, a Software Engineer focused on backend development, REST APIs, database systems, and AI-powered applications.
+Interactive 3D portfolio of **Himanshu Vishwakarma**, an AI/ML Engineer and Data Analyst building predictive models, process intelligence platforms, and high-performance data systems.
 
 [Live Website](https://himanshuu9670.github.io) · [GitHub](https://github.com/himanshuu9670) · [LinkedIn](https://www.linkedin.com/in/himanshu-vishwakarma07/) · [Email](mailto:himanshuu9670@gmail.com)
 
@@ -8,7 +8,9 @@ Interactive 3D portfolio of **Himanshu Vishwakarma**, a Software Engineer focuse
 
 ## 🛠️ Tech Stack & Architecture
 
-- **Core Technologies:** Java, Spring Boot, Spring Data JPA, Python, FastAPI, MySQL, SQLite, Docker, JUnit, Mockito
+- **AI, ML & Data Analytics:** Python 3.12, PM4Py, Pandas, NumPy, Scikit-learn, XGBoost, LangChain, RAG Pipelines, Plotly
+- **Data Systems & Backend:** SQL, MySQL, SQLite, FastAPI, Spring Boot, Spring Data JPA, RESTful Architecture, Docker
+- **Testing & Tooling:** Swagger / OpenAPI, Application Logging, Postman, JUnit, Mockito, Git/GitHub
 - **Frontend & 3D Interactive Graphics:** Next.js (App Router), React 19, TypeScript, Three.js, Tailwind CSS v4, Lenis Smooth Scroll
 - **Assistant Chatbot:** Embedded conversational AI assistant powered by continuous looping 3D gecko mascot
 - **Contact Pipeline:** Direct EmailJS integration with server-side API fallback
