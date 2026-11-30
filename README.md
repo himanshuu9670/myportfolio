@@ -18,8 +18,8 @@ Interactive 3D portfolio of **Himanshu Vishwakarma**, a Software Engineer focuse
 ## 🚀 Key Projects
 
 1. **ProcessPulse**
-   - Enterprise process intelligence and mining platform for continuous business observability across O2C & P2P workflows.
-   - **Tech:** Python, Streamlit, PM4Py, Pandas, Plotly, Graphviz.
+   - Enterprise process intelligence and mining platform transforming transactional event logs into interactive process maps, automated conformance checking, and operational bottleneck simulations across O2C and P2P workflows.
+   - **Tech:** Python 3.12, Streamlit, PM4Py, pandas, NumPy, Plotly, Graphviz.
    - **Live:** [processpulse-tvy2.onrender.com](https://processpulse-tvy2.onrender.com/)
    - **Repo:** [ProcessPulse](https://github.com/himanshuu9670/ProcessPulse)
 

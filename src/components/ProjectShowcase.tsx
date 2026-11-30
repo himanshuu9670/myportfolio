@@ -18,11 +18,10 @@ interface Project {
   description: string;
   architectureDetails: string[];
   techStack: string[];
-  visualType: "neural" | "architecture" | "forecasting" | "mindcare" | "processmining";
+  visualType: "processpulse" | "neural" | "architecture" | "forecasting" | "mindcare";
   linkUrl: string;
   linkLabel?: string;
-  secondaryUrl?: string;
-  secondaryLabel?: string;
+  githubUrl?: string;
 }
 
 const projects: Project[] = [
@@ -33,19 +32,19 @@ const projects: Project[] = [
     title: "ProcessPulse",
     tagline: "Enterprise Process Intelligence & Mining Platform",
     description:
-      "An executive-grade process mining and business observability platform engineered with Python, PM4Py, pandas, and Streamlit to analyze multi-million-event logs across Order-to-Cash (O2C) and Purchase-to-Pay (P2P) enterprise workflows.",
+      "An enterprise-grade process intelligence platform that transforms raw transactional event logs into interactive process maps, automated conformance diagnostics, and financial bottleneck simulations across Order-to-Cash (O2C) and Purchase-to-Pay (P2P) lifecycles.",
     architectureDetails: [
-      "Universal ingestion engine with dynamic schema mapping for custom ERP event logs (Case ID, Activity, Timestamp)",
-      "Automated statistical Happy Path discovery, conformance checking, and deviation/rework loop identification",
-      "Interactive Directly-Follows Graph (DFG) powered by Graphviz with dynamic edge latency heatmaps and coverage thresholding",
-      "What-If operational scenario simulator modeling cycle-time reduction, bottleneck resolution, and financial capacity recovery",
+      "Modular 3-Tier Layered Architecture: Ingestion (src/data.py), Vectorized Statistical Engine (src/metrics.py), and Dual Visualization Engine (src/viz.py)",
+      "Universal CSV ingestion pipeline with automated schema mapping (Case ID, Activity, Timestamp) and enterprise log validation",
+      "PM4Py and Graphviz-powered Directly-Follows Graph (DFG) visualizer with dynamic noise filtering (50%–100%) and bottleneck edge highlighting",
+      "Automated Happy Path conformance engine scoring execution paths (72.5%–98.8%) and detecting compliance breaches (3-way match, unauthorized bypasses, rework loops)",
+      "Operational What-If Scenario Simulator calculating organizational capacity recovery and monetary savings for 0%–90% bottleneck reductions",
     ],
-    techStack: ["Python", "Streamlit", "PM4Py", "Pandas", "Plotly", "Graphviz"],
-    visualType: "processmining",
+    techStack: ["Python 3.12", "Streamlit", "PM4Py", "Pandas", "NumPy", "Plotly", "Graphviz"],
+    visualType: "processpulse",
     linkUrl: "https://processpulse-tvy2.onrender.com/",
-    linkLabel: "Launch Live Platform",
-    secondaryUrl: "https://github.com/himanshuu9670/ProcessPulse",
-    secondaryLabel: "View Source Code",
+    linkLabel: "Visit Live Demo",
+    githubUrl: "https://github.com/himanshuu9670/ProcessPulse",
   },
   {
     id: "mindcare",
@@ -292,21 +291,21 @@ export default function ProjectShowcase() {
               <ArrowUpRight className="w-4 h-4" />
             </a>
 
-            {project.secondaryUrl && (
+            {project.githubUrl && (
               <a
-                href={project.secondaryUrl}
+                href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onMouseEnter={() => soundManager.playHover()}
-                className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-white/20 text-white font-sans text-xs tracking-wider uppercase font-medium hover:bg-white/10 hover:border-white transition-all"
-                data-cursor-label="CODE"
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-white/20 text-white font-sans text-xs tracking-wider uppercase hover:border-white hover:bg-white/10 transition-all active:scale-95"
+                data-cursor-label="GITHUB"
               >
-                <span>{project.secondaryLabel || "View Code"}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>GitHub Repo</span>
+                <ArrowUpRight className="w-4 h-4 text-[#AFAFAF]" />
               </a>
             )}
 
-            <span className="font-mono text-[10px] sm:text-xs text-[#AFAFAF] tracking-widest uppercase ml-auto sm:ml-2">
+            <span className="font-mono text-[10px] sm:text-xs text-[#AFAFAF] tracking-widest uppercase ml-auto hidden sm:inline-block">
               STATUS: APPLICATION READY
             </span>
           </div>

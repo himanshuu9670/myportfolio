@@ -77,8 +77,8 @@ export default function About() {
                 AI integrations.
               </p>
               <p className="text-sm sm:text-base lg:text-lg text-[#555555]">
-                I have worked on backend applications, AI-powered systems, financial
-                document processing tools, and enterprise ERP software. My work involves
+                I have worked on enterprise process intelligence platforms, backend applications,
+                AI-powered systems, financial document processing tools, and ERP software. My work involves
                 developing APIs, managing databases, integrating services, testing
                 application functionality with Swagger and Postman, analyzing logs, and resolving software issues.
               </p>
