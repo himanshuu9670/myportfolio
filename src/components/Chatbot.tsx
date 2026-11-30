@@ -31,21 +31,21 @@ const INITIAL_MESSAGES: Message[] = [
   {
     id: "welcome",
     sender: "bot",
-    text: "Hello! I am Himanshu's portfolio assistant. Feel free to ask about his software projects, backend engineering experience, technical skills, or how to get in touch.",
+    text: "Hello! I am Himanshu's portfolio assistant. Feel free to ask about his software projects, process intelligence & backend engineering experience, technical skills, or how to get in touch.",
     timestamp: "Now",
     links: [
+      { label: "ProcessPulse (Live Platform)", url: "https://processpulse-tvy2.onrender.com/" },
       { label: "HB MindCare (Live)", url: "https://mindcare.healthboat.org/" },
       { label: "Task Manager API", url: "https://github.com/himanshuu9670/task-manager-api" },
-      { label: "Supermarket Sales", url: "https://github.com/himanshuu9670/supermarket-sales-dashboard" },
     ],
   },
 ];
 
 const SUGGESTIONS = [
   "What are Himanshu's key projects?",
+  "Tell me about ProcessPulse",
   "Tell me about his backend experience",
   "What technologies does he work with?",
-  "What is his degree and education?",
   "How can I contact Himanshu?",
 ];
 
@@ -59,8 +59,30 @@ function generatePreciseResponse(query: string): { text: string; links?: { label
     q.includes("work") ||
     q.includes("portfolio") ||
     q.includes("built") ||
-    q.includes("codebase")
+    q.includes("codebase") ||
+    q.includes("processpulse") ||
+    q.includes("mining") ||
+    q.includes("celonis")
   ) {
+    if (
+      q.includes("processpulse") ||
+      q.includes("process mining") ||
+      q.includes("pm4py") ||
+      q.includes("celonis") ||
+      q.includes("event log") ||
+      q.includes("o2c") ||
+      q.includes("p2p") ||
+      q.includes("mining")
+    ) {
+      return {
+        text: `**ProcessPulse** is an executive-grade Process Intelligence & Mining Platform:\n\n• **Core Capabilities:** Universal multi-dataset engine analyzing Order-to-Cash (O2C) and Purchase-to-Pay (P2P) event logs with custom CSV ingestion.\n• **Process Discovery:** Graphviz-rendered Directly-Follows Graphs (DFG) with path coverage thresholding (50%–100%) and edge latency heatmaps.\n• **Conformance & Diagnostics:** Automated statistical Happy Path detection, conformance scoring, out-of-sequence skip identification, and rework loop detection.\n• **Optimization:** Interactive What-If Scenario Simulator modeling cycle-time reduction, bottleneck resolution, and organizational capacity recovery.\n• **Tech Stack:** Python, Streamlit, PM4Py, Pandas, Plotly, Graphviz.\n• **Deployment:** Fully deployed and live on Render.`,
+        links: [
+          { label: "Launch ProcessPulse Live Platform ↗", url: "https://processpulse-tvy2.onrender.com/" },
+          { label: "View ProcessPulse on GitHub ↗", url: "https://github.com/himanshuu9670/ProcessPulse" },
+        ],
+      };
+    }
+
     if (q.includes("task manager") || q.includes("spring") || q.includes("java")) {
       return {
         text: `**Task Manager API** is a REST API for managing tasks with CRUD operations, database integration, and centralized exception handling:\n\n• **Stack:** Java, Spring Boot, Spring Data JPA, MySQL, JUnit 5, Mockito.\n• **Architecture:** Layered design cleanly separating controllers, service interfaces, and data repositories.\n• **Features:** Relational schema constraints, database indexing, and standardized RFC 7807 problem details error responses.\n• **Testing:** Comprehensive unit and integration test coverage.`,
@@ -98,11 +120,12 @@ function generatePreciseResponse(query: string): { text: string; links?: { label
     }
 
     return {
-      text: `Himanshu has developed **4 primary software projects**:\n\n1. **HB MindCare:** Mental health support and appointment coordination platform with FastAPI.\n2. **Task Manager API:** REST API built with Java, Spring Boot, Spring Data JPA, and MySQL.\n3. **Supermarket Sales Dashboard:** Sales forecasting and inventory planning tool with Python, Streamlit, and Prophet.\n4. **Healthboat AI:** Healthcare chatbot and knowledge retrieval platform with RAG and deterministic routing.`,
+      text: `Himanshu has developed **5 primary software projects**:\n\n1. **ProcessPulse:** Enterprise process intelligence & mining platform with PM4Py, Streamlit & Plotly (Live).\n2. **HB MindCare:** Mental health support and appointment coordination platform with FastAPI (Live).\n3. **Task Manager API:** REST API built with Java, Spring Boot, Spring Data JPA, and MySQL.\n4. **Supermarket Sales Dashboard:** Sales forecasting and inventory planning tool with Python, Streamlit, and Prophet.\n5. **Healthboat AI:** Healthcare chatbot and knowledge retrieval platform with RAG and deterministic routing.`,
       links: [
+        { label: "ProcessPulse Live Platform ↗", url: "https://processpulse-tvy2.onrender.com/" },
+        { label: "ProcessPulse on GitHub ↗", url: "https://github.com/himanshuu9670/ProcessPulse" },
         { label: "HB MindCare Live ↗", url: "https://mindcare.healthboat.org/" },
         { label: "Task Manager on GitHub ↗", url: "https://github.com/himanshuu9670/task-manager-api" },
-        { label: "Supermarket Sales on GitHub ↗", url: "https://github.com/himanshuu9670/supermarket-sales-dashboard" },
       ],
     };
   }
@@ -203,8 +226,9 @@ function generatePreciseResponse(query: string): { text: string; links?: { label
 
   // 6. Default fallback
   return {
-    text: `I can provide information on:\n\n• **Projects:** Task Manager API, Supermarket Sales Dashboard, HB MindCare, Healthboat AI.\n• **Technologies:** Java, Spring Boot, Python, FastAPI, MySQL, React, RAG.\n• **Experience:** Software Engineer Trainee at an enterprise ERP team.\n• **Contact:** Available for software engineering roles.\n\nWhat would you like to know?`,
+    text: `I can provide information on:\n\n• **Projects:** ProcessPulse (Process Intelligence), Task Manager API, HB MindCare, Supermarket Sales, Healthboat AI.\n• **Technologies:** Python, PM4Py, Streamlit, Java, Spring Boot, FastAPI, MySQL, React, Three.js.\n• **Experience:** Software Engineer Trainee with ERP and enterprise process systems experience.\n• **Contact:** Available for software engineering roles.\n\nWhat would you like to know?`,
     links: [
+      { label: "ProcessPulse Live ↗", url: "https://processpulse-tvy2.onrender.com/" },
       { label: "Task Manager API on GitHub ↗", url: "https://github.com/himanshuu9670/task-manager-api" },
       { label: "Contact Himanshu ↗", url: "mailto:himanshuu9670@gmail.com" },
     ],

@@ -18,15 +18,38 @@ interface Project {
   description: string;
   architectureDetails: string[];
   techStack: string[];
-  visualType: "neural" | "architecture" | "forecasting" | "mindcare";
+  visualType: "neural" | "architecture" | "forecasting" | "mindcare" | "processmining";
   linkUrl: string;
   linkLabel?: string;
+  secondaryUrl?: string;
+  secondaryLabel?: string;
 }
 
 const projects: Project[] = [
   {
-    id: "mindcare",
+    id: "processpulse",
     index: "01",
+    year: "2026",
+    title: "ProcessPulse",
+    tagline: "Enterprise Process Intelligence & Mining Platform",
+    description:
+      "An executive-grade process mining and business observability platform engineered with Python, PM4Py, pandas, and Streamlit to analyze multi-million-event logs across Order-to-Cash (O2C) and Purchase-to-Pay (P2P) enterprise workflows.",
+    architectureDetails: [
+      "Universal ingestion engine with dynamic schema mapping for custom ERP event logs (Case ID, Activity, Timestamp)",
+      "Automated statistical Happy Path discovery, conformance checking, and deviation/rework loop identification",
+      "Interactive Directly-Follows Graph (DFG) powered by Graphviz with dynamic edge latency heatmaps and coverage thresholding",
+      "What-If operational scenario simulator modeling cycle-time reduction, bottleneck resolution, and financial capacity recovery",
+    ],
+    techStack: ["Python", "Streamlit", "PM4Py", "Pandas", "Plotly", "Graphviz"],
+    visualType: "processmining",
+    linkUrl: "https://processpulse-tvy2.onrender.com/",
+    linkLabel: "Launch Live Platform",
+    secondaryUrl: "https://github.com/himanshuu9670/ProcessPulse",
+    secondaryLabel: "View Source Code",
+  },
+  {
+    id: "mindcare",
+    index: "02",
     year: "2026",
     title: "HB MindCare",
     tagline: "Mental Wellness Support Platform",
@@ -45,7 +68,7 @@ const projects: Project[] = [
   },
   {
     id: "task-manager-api",
-    index: "02",
+    index: "03",
     year: "2026",
     title: "Task Manager API",
     tagline: "REST API for Task Management",
@@ -64,7 +87,7 @@ const projects: Project[] = [
   },
   {
     id: "sales-forecasting",
-    index: "03",
+    index: "04",
     year: "2026",
     title: "Supermarket Sales",
     tagline: "Sales Analysis & Forecasting Dashboard",
@@ -83,7 +106,7 @@ const projects: Project[] = [
   },
   {
     id: "healthboat-ai",
-    index: "04",
+    index: "05",
     year: "2026",
     title: "Healthboat AI",
     tagline: "Healthcare Chatbot & Knowledge Retrieval System",
@@ -256,7 +279,7 @@ export default function ProjectShowcase() {
           )}
 
           {/* Action Link Row */}
-          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6">
+          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href={project.linkUrl}
               target="_blank"
@@ -269,7 +292,21 @@ export default function ProjectShowcase() {
               <ArrowUpRight className="w-4 h-4" />
             </a>
 
-            <span className="font-mono text-[10px] sm:text-xs text-[#AFAFAF] tracking-widest uppercase">
+            {project.secondaryUrl && (
+              <a
+                href={project.secondaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => soundManager.playHover()}
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-white/20 text-white font-sans text-xs tracking-wider uppercase font-medium hover:bg-white/10 hover:border-white transition-all"
+                data-cursor-label="CODE"
+              >
+                <span>{project.secondaryLabel || "View Code"}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+
+            <span className="font-mono text-[10px] sm:text-xs text-[#AFAFAF] tracking-widest uppercase ml-auto sm:ml-2">
               STATUS: APPLICATION READY
             </span>
           </div>
@@ -320,7 +357,7 @@ export default function ProjectShowcase() {
       </div>
 
       {/* Bottom Horizontal Project Index Bar */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full pt-10 sm:pt-16 mt-10 sm:mt-16 border-t border-white/10 hidden md:grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="relative z-10 max-w-7xl mx-auto w-full pt-10 sm:pt-16 mt-10 sm:mt-16 border-t border-white/10 hidden md:grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         {projects.map((p, idx) => {
           const isActive = currentIndex === idx;
           return (

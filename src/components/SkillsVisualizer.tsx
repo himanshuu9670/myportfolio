@@ -65,15 +65,15 @@ const categories: SkillCategory[] = [
   },
   {
     id: "ai",
-    title: "AI & Machine Learning",
+    title: "AI, ML & Process Intelligence",
     icon: Sparkles,
     skills: [
+      { name: "PM4Py & Process Mining", tag: "Process Discovery, Conformance Checking & DFG" },
+      { name: "Pandas & NumPy", tag: "Data Ingestion, Transformation & Matrix Operations" },
+      { name: "Plotly & Streamlit", tag: "Interactive Dashboards & Observability" },
       { name: "Scikit-learn", tag: "Machine Learning Algorithms & Pipelines" },
       { name: "XGBoost", tag: "Gradient Boosting Models" },
-      { name: "Pandas", tag: "Data Ingestion & Transformation" },
-      { name: "NumPy", tag: "Numerical Arrays & Operations" },
-      { name: "LangChain", tag: "LLM Workflows & Agent Chains" },
-      { name: "Generative AI Integration", tag: "RAG Pipelines & API Integrations" },
+      { name: "LangChain & RAG", tag: "Vector Retrieval & Knowledge Augmentation" },
     ],
   },
   {

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 interface VisualProps {
-  type: "neural" | "finpdf" | "architecture" | "forecasting" | "mindcare";
+  type: "neural" | "finpdf" | "architecture" | "forecasting" | "mindcare" | "processmining";
 }
 
 export default function ProjectVisual({ type }: VisualProps) {
@@ -295,6 +295,97 @@ export default function ProjectVisual({ type }: VisualProps) {
         p.position.set(Math.cos(theta) * radius, Math.sin(theta * 2) * 0.3, Math.sin(theta) * radius);
         mindGroup.add(p);
       }
+    } else if (type === "processmining") {
+      // 6. PROCESS MINING: Directly-Follows Graph (DFG) procedural node network with flowing event pulses
+      const pmGroup = new THREE.Group();
+      rootGroup.add(pmGroup);
+
+      // Node coordinates for sequential business process (Happy Path spine + rework loop)
+      const nodeDefs = [
+        { pos: new THREE.Vector3(-1.9, -0.5, 0), color: 0x10b981 },      // Start (Emerald)
+        { pos: new THREE.Vector3(-0.95, 0.45, 0.25), color: 0xe2e8f0 },   // Verification node (Platinum)
+        { pos: new THREE.Vector3(0.0, -0.35, -0.2), color: 0xf59e0b },    // Bottleneck node (Amber)
+        { pos: new THREE.Vector3(0.95, 0.45, 0.2), color: 0xe2e8f0 },     // Dispatch node (Platinum)
+        { pos: new THREE.Vector3(1.9, -0.45, 0), color: 0x38bdf8 },       // End (Sapphire)
+        { pos: new THREE.Vector3(-0.4, 1.25, -0.25), color: 0xef4444 },   // Rework deviation (Ruby)
+      ];
+
+      const nodeMeshGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.08, 16);
+      nodeDefs.forEach((nd) => {
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: nd.color,
+          metalness: 0.9,
+          roughness: 0.15,
+          clearcoat: 1.0,
+          emissive: nd.color,
+          emissiveIntensity: 0.25,
+        });
+        disposables.push(mat);
+        const mesh = new THREE.Mesh(nodeMeshGeo, mat);
+        mesh.position.copy(nd.pos);
+        mesh.rotation.x = Math.PI / 3;
+        pmGroup.add(mesh);
+
+        // Surrounding orbital pulse rings on nodes
+        const ringGeo = new THREE.RingGeometry(0.24, 0.28, 24);
+        const ringMat = new THREE.MeshBasicMaterial({ color: nd.color, side: THREE.DoubleSide, transparent: true, opacity: 0.75 });
+        disposables.push(ringGeo, ringMat);
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.position.copy(nd.pos);
+        ring.rotation.x = Math.PI / 3;
+        pmGroup.add(ring);
+      });
+      disposables.push(nodeMeshGeo);
+
+      // Transition paths (Directly-Follows edges)
+      const edgePairs = [
+        [0, 1], [1, 2], [2, 3], [3, 4], // Spine (Happy Path)
+        [2, 5], [5, 1],                  // Rework loop
+      ];
+
+      edgePairs.forEach(([fromIdx, toIdx]) => {
+        const p1 = nodeDefs[fromIdx].pos;
+        const p2 = nodeDefs[toIdx].pos;
+        const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+        if (fromIdx === 5 || toIdx === 5) {
+          mid.y += 0.35;
+        } else {
+          mid.z += 0.22;
+        }
+        const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
+        const tubeGeo = new THREE.TubeGeometry(curve, 24, 0.022, 6, false);
+        const tubeMat = new THREE.MeshStandardMaterial({
+          color: (fromIdx === 2 && toIdx === 5) || (fromIdx === 5 && toIdx === 1) ? 0xef4444 : 0xcccccc,
+          metalness: 0.8,
+          roughness: 0.3,
+          transparent: true,
+          opacity: 0.65,
+        });
+        disposables.push(tubeGeo, tubeMat);
+        const tube = new THREE.Mesh(tubeGeo, tubeMat);
+        pmGroup.add(tube);
+      });
+
+      // Flowing event particles
+      const pCount = 36;
+      const pGeo = new THREE.BufferGeometry();
+      const pPositions = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPositions[i * 3] = (Math.random() - 0.5) * 3.8;
+        pPositions[i * 3 + 1] = (Math.random() - 0.5) * 2.2;
+        pPositions[i * 3 + 2] = (Math.random() - 0.5) * 1.6;
+      }
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: 0x38bdf8,
+        size: 0.05,
+        transparent: true,
+        opacity: 0.85,
+      });
+      disposables.push(pGeo, pMat);
+      const points = new THREE.Points(pGeo, pMat);
+      points.name = "processPulseParticles";
+      pmGroup.add(points);
     }
 
     let isVisible = true;
@@ -313,6 +404,10 @@ export default function ProjectVisual({ type }: VisualProps) {
 
       if (type === "neural") {
         rootGroup.rotation.x = Math.sin(t * 0.4) * 0.2;
+      } else if (type === "processmining") {
+        rootGroup.rotation.x = Math.sin(t * 0.3) * 0.15;
+        const pts = rootGroup.getObjectByName("processPulseParticles");
+        if (pts) pts.rotation.y = t * 0.35;
       } else if (type === "mindcare") {
         rootGroup.rotation.x = Math.sin(t * 0.3) * 0.12;
         const core = rootGroup.getObjectByName("mindcareCore");
